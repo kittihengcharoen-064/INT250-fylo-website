@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Raleway", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+
+  /* Semantic Colors - Default Light Mode */
+  --color-intro-bg: #f9fafb;
+  --color-main-bg: white;
+  --color-footer-bg: oklch(18% 0.06 250); /* Footer stays dark */
+  --color-testimonial-bg: var(--color-intro-bg);
+  
+  --color-text-base: oklch(20% 0.02 250);
+  --color-text-muted: oklch(45% 0.02 250);
+
+  --color-accent-cyan: oklch(85% 0.12 195);
+  --color-accent-blue: oklch(65% 0.15 220);
+  --color-error-red: oklch(65% 0.25 20);
+
+  /* Background Image Utilities */
+  --background-image-logo-light-mode: url('./images/logo-light-mode.svg');
+  --background-image-logo-dark-mode: url('./images/logo-dark-mode.svg');
+  --background-image-curvy-light-mode: url('./images/bg-curvy-light-mode.svg');
+  --background-image-curvy-dark-mode: url('./images/bg-curvy-dark-mode.svg');
+  --background-image-curvy: var(--background-image-curvy-light-mode);
+}
+
+.dark {
+  --color-intro-bg: #181F2B;
+  --color-main-bg: oklch(22% 0.04 250);
+  --color-testimonial-bg: oklch(28% 0.04 250);
+  --color-text-base: white;
+  --color-text-muted: oklch(85% 0.02 250);
+  --background-image-curvy: var(--background-image-curvy-dark-mode);
+}
+
+/* Custom Base Styles */
+@layer base {
+  body {
+    @apply font-body bg-main-bg text-text-base transition-colors duration-300;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold text-text-base;
+  }
+}
+
+/* Reusable Tailwind Classes (Challenge #3) */
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-accent-cyan to-accent-blue text-white font-bold py-3 px-12 rounded-full shadow-lg hover:opacity-80 transition-opacity;
+  }
+  
+  .link-accent {
+    @apply text-accent-cyan border-b border-accent-cyan pb-1 hover:text-white hover:border-white transition-colors flex items-center gap-2 w-max;
+  }
+
+  .card {
+    @apply bg-testimonial-bg p-8 rounded-lg shadow-xl;
+  }
+}
